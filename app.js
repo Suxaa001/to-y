@@ -11,8 +11,8 @@ const DEFAULTS = {
     "Yorug' va baxtli oila qurishimizga guvoh bo'lishingizni so'raymiz."
   ],
   venue: "Shohsaroy to'yxonasi",
-  address: "49V6+32F, Karmana tumani, Navoiy viloyati",
-  mapQuery: "49V6+32F, Karmana, Navoiy",
+  address: "49RV+GHC, Karmana tumani, Navoiy viloyati",
+  mapQuery: "49RV+GHC, Karmana, Navoiy",
   program: [
     { time: "18:00", title: "Mehmonlarni kutib olish", icon: "door" },
     { time: "18:30", title: "Nikoh marosimi", icon: "rings" },
