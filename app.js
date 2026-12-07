@@ -2,17 +2,17 @@
    Pastdagi DEFAULTS ni tahrirlash orqali yoki saytni ?edit bilan ochib
    (masalan: https://sayt.vercel.app/?edit) panel orqali o'zgartirishingiz mumkin. */
 const DEFAULTS = {
-  groom: "Nuriddinjon",
-  bride: "Mashhuraxon",
-  date: "2027-02-20T18:00",           // to'y sanasi va vaqti
-  groomFamily: "Fayziyevlar",
-  brideFamily: "Muhammadovlar",
+  groom: "Azizbek",
+  bride: "Nozanin",
+  date: "2026-12-26T18:00",           // to'y sanasi va vaqti
+  groomFamily: "Xamroyevlar",
+  brideFamily: "Rizayevlar",
   intro: [
     "Ikki yurak bir umrga birlashadigan kun yaqinlashmoqda.",
     "Quvonchimizni siz aziz mehmonlar bilan birga nishonlashni orzu qilamiz.",
     "Yorug' va baxtli oila qurishimizga guvoh bo'lishingizni so'raymiz."
   ],
-  venue: "Yangi Saroy to'yxonasi",
+  venue: "Shohsaroy to'yxonasi",
   address: "49V6+32F, Karmana tumani, Navoiy viloyati",
   mapQuery: "49V6+32F, Karmana, Navoiy",
   program: [
