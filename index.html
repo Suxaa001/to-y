@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nikoh to'yi taklifnomasi</title>
+<meta name="theme-color" content="#fbeff0">
+<meta property="og:title" content="Nikoh to'yi taklifnomasi">
+<meta property="og:description" content="Sizni nikoh to'yimizga taklif etamiz">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Umumiy SVG belgilar -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="rose" viewBox="0 0 100 100">
+      <g stroke="#e08ea3" stroke-width="1" fill="#f6bccb" fill-opacity=".8">
+        <circle cx="50" cy="22" r="19"/><circle cx="76" cy="41" r="19"/><circle cx="66" cy="72" r="19"/>
+        <circle cx="34" cy="72" r="19"/><circle cx="24" cy="41" r="19"/>
+      </g>
+      <circle cx="50" cy="50" r="27" fill="#ef9fb3" stroke="#d9728c"/>
+      <circle cx="50" cy="50" r="18" fill="#e57f9a" stroke="#c9506f" stroke-width=".8"/>
+      <path d="M50 50m0-7a7 7 0 1 1-7 7a12 12 0 1 1 12-12a17 17 0 1 1-17 17" fill="none" stroke="#b83f60" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 40 20">
+      <path d="M0 10C10 -2 28 -2 40 10C28 22 10 22 0 10Z" fill="#8fb08c" stroke="#6e9470" stroke-width=".8"/>
+      <path d="M2 10H36" stroke="#6e9470" stroke-width=".8"/>
+    </symbol>
+    <symbol id="corner" viewBox="0 0 220 220">
+      <path d="M0 150C40 110 70 70 150 4" fill="none" stroke="#7f9f80" stroke-width="2.2"/>
+      <path d="M30 220C30 150 70 100 110 70" fill="none" stroke="#7f9f80" stroke-width="2"/>
+      <use href="#leaf" x="52" y="96" width="40" height="20" transform="rotate(-40 72 106)"/>
+      <use href="#leaf" x="96" y="46" width="36" height="18" transform="rotate(-60 114 55)"/>
+      <use href="#leaf" x="20" y="150" width="34" height="17" transform="rotate(30 37 158)"/>
+      <use href="#leaf" x="46" y="176" width="32" height="16" transform="rotate(-70 62 184)"/>
+      <use href="#rose" x="8" y="8" width="108" height="108"/>
+      <use href="#rose" x="112" y="6" width="58" height="58"/>
+      <use href="#rose" x="6" y="108" width="56" height="56"/>
+      <use href="#rose" x="132" y="52" width="26" height="26"/>
+      <circle cx="170" cy="86" r="2.5" fill="#d3a951"/><circle cx="196" cy="40" r="2" fill="#d3a951"/>
+      <circle cx="40" cy="190" r="2.3" fill="#d3a951"/>
+    </symbol>
+    <symbol id="divider" viewBox="0 0 260 40">
+      <path d="M0 20H100M160 20H260" stroke="#d9b96b" stroke-width="1"/>
+      <use href="#leaf" x="98" y="12" width="26" height="13" transform="rotate(-8 111 18)"/>
+      <use href="#leaf" x="136" y="12" width="26" height="13" transform="scale(-1 1) translate(-298 0) rotate(-8 111 18)"/>
+      <use href="#rose" x="105" y="2" width="50" height="36"/>
+    </symbol>
+  </defs>
+</svg>
+
+<canvas id="petals"></canvas>
+
+<div class="corners" aria-hidden="true">
+  <svg class="c tl"><use href="#corner"/></svg>
+  <svg class="c tr"><use href="#corner"/></svg>
+  <svg class="c bl"><use href="#corner"/></svg>
+  <svg class="c br"><use href="#corner"/></svg>
+</div>
+
+<!-- Konvert -->
+<div id="envelope" class="envelope-screen">
+  <div class="env-label">TAKLIFNOMA</div>
+  <div class="env" id="env">
+    <div class="env-back"></div>
+    <div class="letter"><div class="l-names" id="envNames"></div><div class="l-date" id="envDate"></div></div>
+    <div class="env-front"></div>
+    <div class="flap"></div>
+    <div class="seal" id="seal"></div>
+  </div>
+  <div class="env-hint">OCHISH UCHUN BOSING</div>
+</div>
+
+<main id="app"></main>
+
+<button id="musicBtn" class="music" aria-label="Musiqa" hidden><span></span></button>
+<audio id="audio" loop preload="none"></audio>
+
+<div id="lightbox" class="lightbox" hidden><img alt=""></div>
+
+<div id="editor" class="editor" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
