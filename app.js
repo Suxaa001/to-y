@@ -2,7 +2,7 @@
    Pastdagi DEFAULTS ni tahrirlash orqali yoki saytni ?edit bilan ochib
    (masalan: https://sayt.vercel.app/?edit) panel orqali o'zgartirishingiz mumkin. */
 const DEFAULTS = {
-  groom: "Azizbek",
+  groom: "Otabek",
   bride: "Nozanin",
   date: "2026-12-26T18:00",           // to'y sanasi va vaqti
   groomFamily: "Xamroyevlar",
