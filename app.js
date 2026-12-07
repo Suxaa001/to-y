@@ -1,6 +1,4 @@
-/* ===== Taklifnoma — asosiy sozlamalar =====
-   Pastdagi DEFAULTS ni tahrirlash orqali yoki saytni ?edit bilan ochib
-   (masalan: https://sayt.vercel.app/?edit) panel orqali o'zgartirishingiz mumkin. */
+
 const DEFAULTS = {
   groom: "Azizbek",
   bride: "Nozanin",
