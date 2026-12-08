@@ -21,7 +21,7 @@ const DEFAULTS = {
     { time: "22:00", title: "To'y torti", icon: "cake" },
     { time: "23:00", title: "Yakun", icon: "star" }
   ],
-  gallery: ["photos/1.jpg", "photos/2.jpg", "photos/3.jpg"],
+  gallery: ["photos/1..jpg", "photos/2..jpg", "photos/3..jpg"],
   music: ""                           // masalan: "music.mp3"
 };
 
