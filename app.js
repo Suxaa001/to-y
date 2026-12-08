@@ -22,7 +22,7 @@ const DEFAULTS = {
     { time: "23:00", title: "Yakun", icon: "star" }
   ],
   gallery: ["photos/1..jpg", "photos/2..jpg", "photos/3..jpg"],
-  music: ""                           // masalan: "music.mp3"
+  music: "music/soft-piano.mp3"                           // masalan: "music.mp3"
 };
 
 const ICONS = {
@@ -232,7 +232,6 @@ function openEnvelope() {
   if (env.classList.contains("open")) return;
   env.classList.add("open");
   const a = $("#audio");
-  if (cfg.music) { a.play().then(() => $("#musicBtn").classList.add("play")).catch(() => {}); }
   setTimeout(() => {
     $("#envelope").classList.add("gone");
     document.body.classList.remove("locked");
@@ -360,3 +359,83 @@ if (EDIT) {
   // Tahrirlashda konvertni o'tkazib yuborish
   $("#envelope").classList.add("gone"); document.body.classList.remove("locked"); $("#app").classList.remove("hidden");
 }
+
+/* ---------- Nikoh taklifnomasi musiqasi ---------- */
+
+cfg.music = "music/soft-piano.mp3";
+
+const weddingAudio = $("#audio");
+const weddingMusicBtn = $("#musicBtn");
+
+weddingAudio.src = cfg.music;
+weddingAudio.loop = true;
+weddingAudio.preload = "auto";
+weddingAudio.volume = 0.3;
+
+weddingMusicBtn.hidden = false;
+
+let weddingFade = null;
+
+function stopWeddingFade() {
+  clearInterval(weddingFade);
+  weddingFade = null;
+}
+
+function playWeddingMusic() {
+  stopWeddingFade();
+
+  weddingAudio.volume = 0;
+
+  weddingAudio.play().then(() => {
+    weddingMusicBtn.classList.add("play");
+
+    weddingFade = setInterval(() => {
+      if (weddingAudio.paused) {
+        stopWeddingFade();
+        return;
+      }
+
+      weddingAudio.volume = Math.min(
+        0.3,
+        weddingAudio.volume + 0.01
+      );
+
+      if (weddingAudio.volume >= 0.3) {
+        stopWeddingFade();
+      }
+    }, 100);
+
+  }).catch(error => {
+    console.error("Musiqa ijro etilmadi:", error);
+  });
+}
+
+weddingAudio.onplay = () => {
+  weddingMusicBtn.classList.add("play");
+};
+
+weddingAudio.onpause = () => {
+  stopWeddingFade();
+  weddingMusicBtn.classList.remove("play");
+};
+
+weddingMusicBtn.onclick = () => {
+  if (weddingAudio.paused) {
+    playWeddingMusic();
+  } else {
+    stopWeddingFade();
+    weddingAudio.pause();
+  }
+};
+
+/* Konvert ochilishi bilan musiqa boshlanadi */
+
+$("#env").removeEventListener("click", openEnvelope);
+
+$("#env").addEventListener("click", () => {
+  if ($("#env").classList.contains("open")) return;
+
+  openEnvelope();
+  playWeddingMusic();
+});
+
