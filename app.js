@@ -1,13 +1,18 @@
 
 const DEFAULTS = {
- groom: "Azizbek",
- bride: "Nozanin",
+groom: "Azizbek",
+bride: "Nozanin",
 
- groom2: "Sunnatillo",
- bride2: "Farangiz",
-  date: "2026-12-26T18:00",           // to'y sanasi va vaqti
-  groomFamily: "Xamroyevlar",
-  brideFamily: "Rizayevlar",
+groom2: "Sunnatillo",
+bride2: "Farangiz",
+
+groomFamily: "Xamroyevlar",
+brideFamily: "Rizayevlar",
+
+groomFamily2: "Xamroyevlar",
+brideFamily2: "Xolovlar",
+
+date: "2026-12-26T18:00",
   intro: [
     "Ikki yurak bir umrga birlashadigan kun yaqinlashmoqda.",
     "Quvonchimizni siz aziz mehmonlar bilan birga nishonlashni orzu qilamiz.",
@@ -78,14 +83,16 @@ const save = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(cfg)); } 
 /* ---------- Yordamchi ---------- */
 function targetDate() { const d = new Date(cfg.date); return isNaN(d) ? new Date() : d; }
 function fmtHM(d) { return `${pad(d.getHours())}:${pad(d.getMinutes())}`; }
-function initials() { return (cfg.groom[0] || "N").toUpperCase() + "&" + (cfg.bride[0] || "M").toUpperCase(); }
+function initials() {
+  return `${cfg.groom[0]}&${cfg.bride[0]} · ${cfg.groom2[0]}&${cfg.bride2[0]}`.toUpperCase();
+}
 const divider = () => '<svg class="div"><use href="#divider"/></svg>';
 
 /* ---------- Sahifani chizish ---------- */
 function render() {
   const d = targetDate();
   const guest = params.get("to");
-  document.title = `${cfg.groom} & ${cfg.bride} — nikoh to'yi taklifnomasi`;
+ document.title = `${cfg.groom} & ${cfg.bride} | ${cfg.groom2} & ${cfg.bride2} — Nikoh to'yi taklifnomasi`;
   $("#envNames").innerHTML = `
   ${esc(cfg.groom)} &amp; ${esc(cfg.bride)}
   <br>
@@ -125,12 +132,16 @@ function render() {
   <section class="intro">
     <div class="reveal">${divider()}</div>
     <div class="reveal" style="margin-top:34px">${cfg.intro.map(p => `<p>${esc(p)}</p>`).join("")}</div>
-    <p class="fam reveal">
-    Azizbek va Nozanin hamda
-    ${esc(cfg.groom2)} va ${esc(cfg.bride2)}ning
-    nikoh to'yiga sizni va oilangizni
-    chin dildan taklif etamiz.
-   </p>
+   <p class="fam reveal">
+  ${esc(cfg.groomFamily)},
+  ${esc(cfg.brideFamily)} va
+  ${esc(cfg.brideFamily2)} oilalari
+  sizni va oilangizni
+  ${esc(cfg.groom)} va ${esc(cfg.bride)}
+  hamda
+  ${esc(cfg.groom2)} va ${esc(cfg.bride2)}ning
+  nikoh to'yiga chin dildan taklif etadi.
+</p>
   </section>
 
   <section>
@@ -179,7 +190,11 @@ function render() {
   <br>
   ${esc(cfg.groom2)} &amp; ${esc(cfg.bride2)}
 </div>
-    <div class="endf reveal">${esc(cfg.groomFamily)} &amp; ${esc(cfg.brideFamily)} oilalari</div>
+   <div class="endf reveal">
+  ${esc(cfg.groomFamily)},
+  ${esc(cfg.brideFamily)} va
+  ${esc(cfg.brideFamily2)} oilalari
+</div>
     <div class="reveal">${divider()}</div>
   </section>`;
 
@@ -274,23 +289,65 @@ function toast(t) { const e = el("div", "ed-toast", esc(t)); document.body.appen
 function buildEditor() {
   const ed = $("#editor");
   const iconOpts = sel => Object.keys(ICONS).map(k => `<option value="${k}"${k === sel ? " selected" : ""}>${k}</option>`).join("");
+
   ed.innerHTML = `
-  <div class="ed-head"><b>TAHRIRLASH</b><button id="edClose" aria-label="Yopish">×</button></div>
+  <div class="ed-head">
+    <b>TAHRIRLASH</b>
+    <button id="edClose" aria-label="Yopish">×</button>
+  </div>
+
   <div class="ed-body">
-    <h4>Juftlik</h4>
-    <label>Kuyov ismi</label><input data-k="groom" value="${esc(cfg.groom)}">
-    <label>Kelin ismi</label><input data-k="bride" value="${esc(cfg.bride)}">
-    <label>Kuyov oilasi (masalan: Fayziyevlar)</label><input data-k="groomFamily" value="${esc(cfg.groomFamily)}">
-    <label>Kelin oilasi (masalan: Muhammadovlar)</label><input data-k="brideFamily" value="${esc(cfg.brideFamily)}">
-    <label>To'y sanasi va vaqti</label><input type="datetime-local" data-k="date" value="${esc(cfg.date)}">
 
+    <h4>Birinchi juftlik</h4>
+
+    <label>Birinchi kuyov ismi</label>
+    <input data-k="groom" value="${esc(cfg.groom)}">
+
+    <label>Birinchi kelin ismi</label>
+    <input data-k="bride" value="${esc(cfg.bride)}">
+
+    <label>Birinchi kuyov oilasi</label>
+    <input data-k="groomFamily" value="${esc(cfg.groomFamily)}">
+
+    <label>Birinchi kelin oilasi</label>
+    <input data-k="brideFamily" value="${esc(cfg.brideFamily)}">
+
+    <h4>Ikkinchi juftlik</h4>
+
+    <label>Ikkinchi kuyov ismi</label>
+    <input data-k="groom2" value="${esc(cfg.groom2)}">
+
+    <label>Ikkinchi kelin ismi</label>
+    <input data-k="bride2" value="${esc(cfg.bride2)}">
+
+    <label>Ikkinchi kuyov oilasi</label>
+    <input data-k="groomFamily2" value="${esc(cfg.groomFamily2)}">
+
+    <label>Ikkinchi kelin oilasi</label>
+    <input data-k="brideFamily2" value="${esc(cfg.brideFamily2)}">
+    
+
+    <h4>To'y sanasi</h4>
+
+    <label>To'y sanasi va vaqti</label>
+    <input type="datetime-local" data-k="date" value="${esc(cfg.date)}">
     <h4>Taklif matni (3 ta abzats)</h4>
-    ${cfg.intro.map((p, i) => `<textarea data-intro="${i}">${esc(p)}</textarea>`).join('<div style="height:8px"></div>')}
 
-    <h4>To'yxona</h4>
-    <label>Nomi</label><input data-k="venue" value="${esc(cfg.venue)}">
-    <label>Manzil (matn)</label><input data-k="address" value="${esc(cfg.address)}">
-    <label>Xaritada qidiriladigan joy (nom, manzil yoki Plus Code)</label><input data-k="mapQuery" value="${esc(cfg.mapQuery)}">
+${cfg.intro.map((p, i) => `
+  <label>${i + 1}-abzats</label>
+  <textarea data-intro="${i}">${esc(p)}</textarea>
+`).join("")}
+
+<h4>Manzil</h4>
+
+<label>To'yxona nomi</label>
+<input data-k="venue" value="${esc(cfg.venue)}">
+
+<label>Manzil</label>
+<input data-k="address" value="${esc(cfg.address)}">
+
+<label>Xarita manzili</label>
+<input data-k="mapQuery" value="${esc(cfg.mapQuery)}">
 
     <h4>To'y dasturi</h4>
     <div id="edProg">${cfg.program.map((p, i) => `
