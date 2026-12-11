@@ -1,7 +1,10 @@
 
 const DEFAULTS = {
-  groom: "Azizbek",
-  bride: "Nozanin",
+ groom: "Azizbek",
+ bride: "Nozanin",
+
+ groom2: "Sunnatillo",
+ bride2: "Farangiz",
   date: "2026-12-26T18:00",           // to'y sanasi va vaqti
   groomFamily: "Xamroyevlar",
   brideFamily: "Rizayevlar",
@@ -83,7 +86,13 @@ function render() {
   const d = targetDate();
   const guest = params.get("to");
   document.title = `${cfg.groom} & ${cfg.bride} — nikoh to'yi taklifnomasi`;
-  $("#envNames").textContent = `${cfg.groom} & ${cfg.bride}`;
+  $("#envNames").innerHTML = `
+  ${esc(cfg.groom)} &amp; ${esc(cfg.bride)}
+  <br>
+  <span style="font-size:16px">✦</span>
+  <br>
+  ${esc(cfg.groom2)} &amp; ${esc(cfg.bride2)}
+`;
   $("#envDate").textContent = `${pad(d.getDate())} · ${pad(d.getMonth() + 1)} · ${d.getFullYear()}`;
   $("#seal").textContent = initials();
 
@@ -96,9 +105,17 @@ function render() {
     <div class="frame"></div>
     ${guest ? `<div class="guest reveal">Hurmatli ${esc(guest)}</div>` : ""}
     <div class="eyebrow reveal">NIKOH TO'YI</div>
-    <div class="name reveal">${esc(cfg.groom)}</div>
-    <div class="amp reveal">&amp;</div>
-    <div class="name reveal">${esc(cfg.bride)}</div>
+    <div class="name reveal" style="font-size:clamp(28px,7vw,52px)">
+    ${esc(cfg.groom)} &amp; ${esc(cfg.bride)}
+   </div>
+
+   <div class="reveal" style="margin:20px 0">
+   ${divider()}
+   </div>
+
+  <div class="name reveal" style="font-size:clamp(28px,7vw,52px)">
+  ${esc(cfg.groom2)} &amp; ${esc(cfg.bride2)}
+ </div>
     <div class="reveal">${divider()}</div>
     <div class="date reveal">${pad(d.getDate())} · ${pad(d.getMonth() + 1)} · ${d.getFullYear()}</div>
     <div class="sub reveal">${DAYS[d.getDay()]} · soat ${fmtHM(d)}</div>
@@ -108,7 +125,12 @@ function render() {
   <section class="intro">
     <div class="reveal">${divider()}</div>
     <div class="reveal" style="margin-top:34px">${cfg.intro.map(p => `<p>${esc(p)}</p>`).join("")}</div>
-    <p class="fam reveal">${esc(cfg.groomFamily)} va ${esc(cfg.brideFamily)} oilalari farzandlari ${esc(cfg.groom)} va ${esc(cfg.bride)}ning nikoh to'yiga sizni va oilangizni chin dildan taklif etadi.</p>
+    <p class="fam reveal">
+    Azizbek va Nozanin hamda
+    ${esc(cfg.groom2)} va ${esc(cfg.bride2)}ning
+    nikoh to'yiga sizni va oilangizni
+    chin dildan taklif etamiz.
+   </p>
   </section>
 
   <section>
@@ -152,7 +174,11 @@ function render() {
   <section class="end">
     <div class="reveal">${divider()}</div>
     <div class="thanks reveal">Sizni kutib qolamiz!</div>
-    <div class="endn reveal">${esc(cfg.groom)} &amp; ${esc(cfg.bride)}</div>
+   <div class="endn reveal">
+  ${esc(cfg.groom)} &amp; ${esc(cfg.bride)}
+  <br>
+  ${esc(cfg.groom2)} &amp; ${esc(cfg.bride2)}
+</div>
     <div class="endf reveal">${esc(cfg.groomFamily)} &amp; ${esc(cfg.brideFamily)} oilalari</div>
     <div class="reveal">${divider()}</div>
   </section>`;
